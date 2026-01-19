@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Justice League Registration</title>
+
+    <style>
+        .lightning,
+        .flash {
+            z-index: 2;
+        }
+
+        .container {
+            z-index: 10;
+        }
+
+        /* 🌟 Justice League Full Background Logo */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("https://upload.wikimedia.org/wikipedia/en/7/7a/Justice_League_logo.png") no-repeat center;
+            background-size: 100%;
+            opacity: 0.06;
+            z-index: 0;
+            filter: drop-shadow(0 0 60px #00c6ff);
+            animation: logoGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0% {
+                filter: drop-shadow(0 0 40px #005bea);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 90px #00c6ff);
+            }
+
+            100% {
+                filter: drop-shadow(0 0 40px #005bea);
+            }
+        }
+
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #1a2a3a, #000);
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        /* ⚡ Lightning Background */
+        .lightning {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(transparent,
+                    rgba(173, 216, 255, 0.9),
+                    transparent);
+            animation: lightningStrike 3s infinite;
+            opacity: 0;
+        }
+
+        .lightning:nth-child(1) {
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .lightning:nth-child(2) {
+            left: 50%;
+            animation-delay: 1s;
+        }
+
+        .lightning:nth-child(3) {
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        @keyframes lightningStrike {
+            0% {
+                opacity: 0;
+            }
+
+            45% {
+                opacity: 0;
+            }
+
+            46% {
+                opacity: 1;
+            }
+
+            47% {
+                opacity: 0;
+            }
+
+            48% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* ⚡ Thunder Flash */
+        .flash {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.15);
+            animation: flash 6s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes flash {
+
+            0%,
+            96%,
+            100% {
+                opacity: 0;
+            }
+
+            97% {
+                opacity: 1;
+            }
+
+            98% {
+                opacity: 0.3;
+            }
+        }
+
+        /* 🦸 Superman Background Logo */
+        body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("https://upload.wikimedia.org/wikipedia/en/3/35/Supermanflying.png") no-repeat center;
+            background-size: 25%;
+            opacity: 0.08;
+            z-index: 1;
+            filter: drop-shadow(0 0 30px #005bea);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 360px;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 174, 255, 0.9);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            color: #f5c542;
+            text-shadow: 0 0 12px #f5c542;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            background: #111;
+            color: #fff;
+            box-shadow: 0 0 6px #00aeff;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #00aeff, 0 0 20px #f5c542;
+        }
+
+        .error {
+            color: #ff4d4d;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #005bea, #00c6fb);
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px #00c6fb;
+            transition: 0.3s;
+        }
+
+        button:disabled {
+            background: #555;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        button:hover:enabled {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #00c6fb;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="lightning"></div>
+    <div class="lightning"></div>
+    <div class="lightning"></div>
+    <div class="flash"></div>
+
+
+    <div class="container">
+        <h2>Justice League</h2>
+
+        <form id="myForm">
+            <label>Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+
+            <label>Email</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError"></div>
+
+            <label>Password</label>
+            <input type="password" id="password">
+            <div class="error" id="passwordError"></div>
+
+            <button type="submit" id="submitBtn" disabled>Join the League</button>
+        </form>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const submitBtn = document.getElementById("submitBtn");
+
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const passwordError = document.getElementById("passwordError");
+
+        function validateName() {
+            if (nameInput.value.trim() === "") {
+                nameError.textContent = "Hero name is required";
+                return false;
+            }
+            nameError.textContent = "";
+            return true;
+        }
+
+        function validateEmail() {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailInput.value)) {
+                emailError.textContent = "Enter a valid League email";
+                return false;
+            }
+            emailError.textContent = "";
+            return true;
+        }
+
+        function validatePassword() {
+            if (passwordInput.value.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters";
+                return false;
+            }
+            passwordError.textContent = "";
+            return true;
+        }
+
+        function validateForm() {
+            submitBtn.disabled = !(
+                validateName() &&
+                validateEmail() &&
+                validatePassword()
+            );
+        }
+
+        nameInput.addEventListener("input", validateForm);
+        emailInput.addEventListener("input", validateForm);
+        passwordInput.addEventListener("input", validateForm);
+
+        document.getElementById("myForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            alert("Welcome to the Justice League!");
+        });
+
+
+        const thunder = document.getElementById("thunderSound");
+
+        function playThunder() {
+            thunder.currentTime = 0;
+            thunder.volume = 0.4;
+            thunder.play().catch(() => {
+                // Browser blocks autoplay until interaction
+            });
+        }
+
+        // Play thunder randomly with lightning
+        setInterval(() => {
+            if (Math.random() > 0.6) {
+                playThunder();
+            }
+        }, 3000);
+
+        // Enable sound after user interaction (browser safe)
+        document.body.addEventListener("click", () => {
+            thunder.play().catch(() => { });
+        }, { once: true });
+
+
+    </script>
+
+
+
+</body>
+
+</html>
